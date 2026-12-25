@@ -272,12 +272,12 @@ button{
     border-radius: 1.5em;
     padding: .5em 2em;
     background: #FFA726;;
-    color: #fff;
+    color: #151937;
     font-size: .8rem;
 }
 .pill-all{
     background: #64B5F6;
-    color: gray;
+    color: #151937;
 }
 .pill-easy{
     background: #81C784 ;
@@ -342,7 +342,28 @@ button{
 }
 
 .quiz-options input[type="radio"] {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+.quiz-options input:focus-visible + label {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+.quiz-options input:checked + label {
+    border-color: currentColor;
+    box-shadow: inset 0 0 0 1px currentColor;
+    font-weight: 700;
+}
+.quiz-block, .quiz-options label {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+@media (forced-colors: active) {
+    .quiz-options input:checked + label { border: 3px double Highlight; }
 }
 
 .checked + label {

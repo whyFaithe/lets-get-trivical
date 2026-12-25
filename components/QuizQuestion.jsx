@@ -22,6 +22,8 @@ export default function QuizQuestion(prop){
                 <input  className={answerStyle} type="radio" id={obj.id} name={uniqueQuestionName} disabled={prop.isLocked} checked={prop.isChecked === obj.id} onChange={prop.handleChange}/>
                 <label htmlFor={obj.id}>
                     {decode(obj.ans)}
+                    {answerStyle === "correct" && <strong> · Correct answer</strong>}
+                    {answerStyle === "incorrect" && <strong> · Incorrect</strong>}
                 </label>
             </React.Fragment>
         )
@@ -29,10 +31,10 @@ export default function QuizQuestion(prop){
 
     return (
         <div className="quiz-question">
-            <h2 className="quiz-number">{prop.qNum}</h2>
+            <h2 className="quiz-number" aria-label={`Question ${prop.qNum}`}>{prop.qNum}</h2>
             <div className="quiz-block">
-                <h3>{decode(prop.question)}</h3>
-                <div className="quiz-options">
+                <h3 id={uniqueQuestionName}>{decode(prop.question)}</h3>
+                <div className="quiz-options" role="radiogroup" aria-labelledby={uniqueQuestionName}>
                     {shuffledOptionElements}
                 </div>
             </div>

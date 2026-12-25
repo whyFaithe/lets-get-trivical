@@ -15,6 +15,13 @@ export default function Quiz({ token, options}) {
     const [allCorrectIdsArray, setCorrectAns] = React.useState([])
     const [error, setError] = React.useState(null)
     
+    const quizTitle = React.useRef(null)
+    const score = React.useRef(null)
+    React.useEffect(() => {
+        if (isLocked) score.current?.focus()
+        else if (questions.length) quizTitle.current?.focus()
+    }, [isLocked, questions])
+
     function goBackToStart() {
         setScreen("start"); // Change the screen to "start"
     }
@@ -118,6 +125,7 @@ export default function Quiz({ token, options}) {
     }
     
     function resetGame(){
+        setQuestions([])
         setLockQuestions(false)
         setCorrectAns([])
         setIsChecked([])
@@ -128,7 +136,7 @@ export default function Quiz({ token, options}) {
         const currentChecked = isCheckedObjArray.find(option => option.qNum === index+1) 
         return(
             <QuizQuestion 
-                key={crypto.randomUUID()}
+                key={obj.shuffledAnsOptions[0].id}
                 qNum={index+1}
                 question={obj.question}
                 correctAns={obj.correct_answer}
@@ -147,14 +155,15 @@ export default function Quiz({ token, options}) {
     return (
         <div className="quiz">
             <QuizBackground screen="quiz" />
-            <Header/>
+            <Header token={token} />
             {!error ? (
                 <>
                     <div className="quiz-title">
-                        <h1>Your Custom <span>{lastWordElement}</span> Quiz 😏</h1>
+                        <h1 tabIndex={-1} ref={quizTitle}>Your Custom <span>{lastWordElement}</span> Quiz 😏</h1>
                         <h2 className={`difficulty-pill pill-${options.difficulty}`}>{options.difficulty}</h2>
                     </div>
                     <div className="question-container">
+                        {!questions.length && <p role="status">Loading questions…</p>}
                         {questionArray}
                     </div>
                     
@@ -162,7 +171,7 @@ export default function Quiz({ token, options}) {
                         <div className="btn-container">
                             <button 
                                 className="btn-check-answers" 
-                                disabled={questions.length !== isCheckedObjArray.length} 
+                                disabled={!questions.length || questions.length !== isCheckedObjArray.length} 
                                 onClick={checkAnswers}
                             >
                                 Check Answers
@@ -170,7 +179,7 @@ export default function Quiz({ token, options}) {
                         </div>
                     ) : (
                         <div className="btn-container">
-                            <h3>You scored {correctMatches.length}/{allCorrectIdsArray.length} correct answers</h3> 
+                            <h3 tabIndex={-1} ref={score}>You scored {correctMatches.length}/{allCorrectIdsArray.length} correct answers</h3> 
                             <button className="btn-new-quiz" onClick={resetGame}>Play Again</button>
                         </div>
                     )}
